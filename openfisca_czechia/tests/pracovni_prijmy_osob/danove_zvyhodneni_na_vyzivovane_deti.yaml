@@ -123,3 +123,41 @@
         danove_zvyhodneni_na_vyzivovane_deti: 12407
       dospely2:
         danove_zvyhodneni_na_vyzivovane_deti: 0
+
+- name: Zvýhodnění na studující dítě před dovršením 26 let (leden 2026)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    osoby:
+      dospely1:
+        hruby_prijem_ze_zamestnani_1: 30000
+        uplatnuje_danove_zvyhodneni_na_vyzivovane_deti: true
+      dite1:
+        vek: 25
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1]
+  output:
+    osoby:
+      dospely1:
+        danove_zvyhodneni_na_vyzivovane_deti: 1267
+
+- name: Bez zvýhodnění na studující dítě po dovršení 26 let (leden 2026)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    osoby:
+      dospely1:
+        hruby_prijem_ze_zamestnani_1: 30000
+        uplatnuje_danove_zvyhodneni_na_vyzivovane_deti: true
+      dite1:
+        vek: 26
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1]
+  output:
+    osoby:
+      dospely1:
+        danove_zvyhodneni_na_vyzivovane_deti: 0

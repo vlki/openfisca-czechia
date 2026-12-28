@@ -39,11 +39,12 @@ class danove_zvyhodneni_na_vyzivovane_deti(Variable):
         ma_prukaz_ztpp = osoba("ma_prukaz_ztpp", period)
         vek_osoby = osoba("vek", period)
 
+        # § 35c odst. 6: zletilé dítě se počítá jen do dovršení věku 26 let
         pocet_deti_bez_ztpp = osoba.domacnost.sum(
-            je_nezaopatrene_dite & (vek_osoby <= 26) & ~ma_prukaz_ztpp  # noqa: PLR2004
+            je_nezaopatrene_dite & (vek_osoby < 26) & ~ma_prukaz_ztpp  # noqa: PLR2004
         )
         pocet_deti_se_ztpp = osoba.domacnost.sum(
-            je_nezaopatrene_dite & (vek_osoby <= 26) & ma_prukaz_ztpp  # noqa: PLR2004
+            je_nezaopatrene_dite & (vek_osoby < 26) & ma_prukaz_ztpp  # noqa: PLR2004
         )
 
         castky_zvyhodneni = parameters(period).dpfo.danove_zvyhodneni_na_vyzivovane_dite

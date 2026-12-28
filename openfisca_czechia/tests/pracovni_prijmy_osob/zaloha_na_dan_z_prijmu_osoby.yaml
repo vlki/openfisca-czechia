@@ -78,3 +78,24 @@
   output:
     zaloha_na_dan_z_prijmu_osoby: 3165
   absolute_error_margin: 0.01
+
+- name: Student se slevou na studenta (leden 2027)
+  period: 2027-01
+  input:
+    vek: 22
+    soustavne_se_pripravuje_na_budouci_povolani: true
+    hruby_prijem_ze_zamestnani_1: 30000
+  output:
+    zaloha_na_dan_z_prijmu_osoby: 1595
+  absolute_error_margin: 0.01
+
+- name: Student bez podepsaného prohlášení k dani slevy neuplatní (leden 2027)
+  period: 2027-01
+  input:
+    vek: 22
+    soustavne_se_pripravuje_na_budouci_povolani: true
+    podepsane_prohlaseni_u_zamestnavatele: zadny
+    hruby_prijem_ze_zamestnani_1: 30000
+  output:
+    zaloha_na_dan_z_prijmu_osoby: 4500
+  absolute_error_margin: 0.01

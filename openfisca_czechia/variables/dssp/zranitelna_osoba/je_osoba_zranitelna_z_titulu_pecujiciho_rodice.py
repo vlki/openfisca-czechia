@@ -39,6 +39,7 @@ class dssp_je_osoba_zranitelna_z_titulu_pecujiciho_rodice(Variable):
             parametry.pecujici_rodic_je_zranitelny_do_maximalniho_veku_ditete,
         )
 
+        # § 7 odst. 1 e) Dítě musí být mladší než věková hranice
         return je_rodic_pecujici_o_dite & (
-            vek_nejmladsiho_ditete_v_domacnosti <= vekova_hranice_ditete
+            vek_nejmladsiho_ditete_v_domacnosti < vekova_hranice_ditete
         )

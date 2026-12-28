@@ -44,3 +44,48 @@
     sleva_na_invaliditu: 420
     sleva_na_prukaz_ztpp: 1345
   absolute_error_margin: 0.01
+
+- name: Sleva na studenta ještě neplatí (prosinec 2026)
+  period: 2026-12
+  input:
+    vek: 22
+    soustavne_se_pripravuje_na_budouci_povolani: true
+  output:
+    sleva_na_studenta: 0
+  absolute_error_margin: 0.01
+
+- name: Sleva na studenta před dovršením 26 let (leden 2027)
+  period: 2027-01
+  input:
+    vek: 25
+    soustavne_se_pripravuje_na_budouci_povolani: true
+  output:
+    sleva_na_studenta: 335
+  absolute_error_margin: 0.01
+
+- name: Bez slevy na studenta po dovršení 26 let (leden 2027)
+  period: 2027-01
+  input:
+    vek: 26
+    soustavne_se_pripravuje_na_budouci_povolani: true
+  output:
+    sleva_na_studenta: 0
+  absolute_error_margin: 0.01
+
+- name: Sleva na studenta prezenčního doktorátu před dovršením 28 let (leden 2027)
+  period: 2027-01
+  input:
+    vek: 27
+    studuje_prezencni_doktorsky_program: true
+  output:
+    sleva_na_studenta: 335
+  absolute_error_margin: 0.01
+
+- name: Bez slevy na studenta prezenčního doktorátu po dovršení 28 let (leden 2027)
+  period: 2027-01
+  input:
+    vek: 28
+    studuje_prezencni_doktorsky_program: true
+  output:
+    sleva_na_studenta: 0
+  absolute_error_margin: 0.01

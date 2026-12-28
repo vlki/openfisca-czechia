@@ -22,6 +22,7 @@ class zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_po_
         sleva_na_poplatnika = osoba("sleva_na_poplatnika", period)
         sleva_na_invaliditu = osoba("sleva_na_invaliditu", period)
         sleva_na_prukaz_ztpp = osoba("sleva_na_prukaz_ztpp", period)
+        sleva_na_studenta = osoba("sleva_na_studenta", period)
         danove_zvyhodneni_na_vyzivovane_deti = osoba(
             "danove_zvyhodneni_na_vyzivovane_deti", period
         )
@@ -30,7 +31,8 @@ class zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_po_
             zaloha_pred_slevami
             - sleva_na_poplatnika
             - sleva_na_invaliditu
-            - sleva_na_prukaz_ztpp,
+            - sleva_na_prukaz_ztpp
+            - sleva_na_studenta,
             0,
         )
 

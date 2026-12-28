@@ -1,0 +1,29 @@
+description: Sleva z DPFO na studenta
+metadata:
+  unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: § 35bc zákona č. 586/1992 Sb., o daních z příjmů, ve znění zákona č. 180/2026 Sb.
+      href: https://e-sbirka.gov.cz/sb/1992/586/2027-01-01#par_35bc
+
+castka:
+  description: Měsíční sleva z DPFO na studenta (dvanáctina z 4 020 Kč ročně)
+  values:
+    2027-01-01:
+      value: 335
+
+vekova_hranice:
+  description: Věk, do jehož dovršení lze slevu uplatnit při soustavné přípravě na budoucí povolání
+  metadata:
+    unit: /1
+  values:
+    2027-01-01:
+      value: 26
+
+vekova_hranice_pro_prezencni_doktorske_studium:
+  description: Věk, do jehož dovršení lze slevu uplatnit při studiu v prezenčním doktorském programu
+  metadata:
+    unit: /1
+  values:
+    2027-01-01:
+      value: 28
