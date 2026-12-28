@@ -31,7 +31,7 @@ Model aktuálně obsahuje především:
 * výpočet odvodů na sociální a zdravotní pojištění osob ze závislé činnosti
 * výpočet exekučních a insolvenčních srážek
 
-Vše dle platné legislativy k říjnu 2026.
+Vše dle platné legislativy k lednu 2027. Obsahuje i starší legislativu z roku 2026.
 
 ## Co zatím model neobsahuje
 
@@ -72,7 +72,7 @@ A pak použijte balíček například pomocí následujícího kódu ([dokumenta
 from openfisca_core.simulation_builder import SimulationBuilder
 from openfisca_czechia import CountryTaxBenefitSystem
 
-PERIOD = "2026-10"
+PERIOD = "2027-01"
 
 TEST_CASE = {
     "osoby": {
@@ -152,9 +152,9 @@ DSSP: [13324.]
 - slozka na zivobyti: [0.]
 - bonus na dite: [1000.]
 - pracovni bonus: [1747.6001]
-Srazka v exekuci nebo insolvenci: [1491.    0.]
-Cisty penezni prijem domacnosti po srazkach: [34020.]
-Rezidualni prijem domacnosti: [15020.]
+Srazka v exekuci nebo insolvenci: [1209.    0.]
+Cisty penezni prijem domacnosti po srazkach: [34302.]
+Rezidualni prijem domacnosti: [15302.]
 ```
 
 ## Použití pomocí Claude/ChatGPT/dalších AI nástrojů
@@ -183,7 +183,7 @@ To spustí webový server na lokálním portu 5000, tj. http://localhost:5000.
 Pak jde spustit simulaci před webové API ([dokumentace k webovému API](https://openfisca.org/doc/openfisca-web-api/index.html)) například pomocí Node.js tak, že následující vložíte do `script.js`:
 
 ```js
-const period = "2026-10";
+const period = "2027-01";
 
 const input = {
   osoby: {
@@ -269,15 +269,15 @@ Výsledek by měl v tomto případě být:
 
 ```
 {
-  cisty_pracovni_prijem_osoby: { '2026-10': 22187 },
-  srazka_v_exekuci_nebo_insolvenci: { '2026-10': 1491 },
-  dssp: { '2026-10': 13324 },
-  slozka_na_bydleni: { '2026-10': 10576 },
-  slozka_na_zivobyti: { '2026-10': 0 },
-  bonus_na_dite: { '2026-10': 1000 },
-  pracovni_bonus: { '2026-10': 1747.6001 },
-  cisty_penezni_prijem_domacnosti_po_srazkach: { '2026-10': 34020 },
-  rezidualni_prijem_domacnosti: { '2026-10': 15020 }
+  cisty_pracovni_prijem_osoby: { '2027-01': 22187 },
+  srazka_v_exekuci_nebo_insolvenci: { '2027-01': 1209 },
+  dssp: { '2027-01': 13324 },
+  slozka_na_bydleni: { '2027-01': 10576 },
+  slozka_na_zivobyti: { '2027-01': 0 },
+  bonus_na_dite: { '2027-01': 1000 },
+  pracovni_bonus: { '2027-01': 1747.6001 },
+  cisty_penezni_prijem_domacnosti_po_srazkach: { '2027-01': 34302 },
+  rezidualni_prijem_domacnosti: { '2027-01': 15302 }
 }
 ```
 
