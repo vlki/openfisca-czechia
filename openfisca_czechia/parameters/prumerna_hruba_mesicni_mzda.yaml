@@ -1,6 +1,12 @@
 description: Průměrná hrubá měsíční mzda
+values:
+  2026-01-01:
+    value: 48967
+  2027-01-01:
+    value: 51663
 metadata:
   unit: currency-CZK
-values:
-  2025-01-01:
-    value: 48967
+  reference:
+    2027-01-01:
+      title: Nařízení vlády č. 177/2026 Sb. - všeobecný vyměřovací základ za rok 2025 (48 900 Kč) vynásobený přepočítacím koeficientem 1,0565, zaokrouhleno na celé koruny nahoru
+      href: https://e-sbirka.gov.cz/sb/2026/177

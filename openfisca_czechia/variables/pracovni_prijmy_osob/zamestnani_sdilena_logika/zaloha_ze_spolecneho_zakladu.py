@@ -14,14 +14,12 @@ def zaloha_ze_spolecneho_zakladu(zaklad, period, parameters):
     """
     zaklad_po_zaokrouhleni = zaokrouhleny_zaklad_pro_zalohu(zaklad)
 
-    prumerna_hruba_mesicni_mzda_predchozi_rok = parameters(
-        period.last_year
-    ).prumerna_hruba_mesicni_mzda
+    prumerna_hruba_mesicni_mzda = parameters(period).prumerna_hruba_mesicni_mzda
 
     parametry_sazeb = parameters(period).dpfo.sazby
 
     hranice_vyssi_sazby_dane_jako_rocni_castka = (
-        parametry_sazeb.hranice_vyssi_sazby * prumerna_hruba_mesicni_mzda_predchozi_rok
+        parametry_sazeb.hranice_vyssi_sazby * prumerna_hruba_mesicni_mzda
     )
     hranice_vyssi_sazby_dane_jako_mesicni_castka = (
         hranice_vyssi_sazby_dane_jako_rocni_castka / 12

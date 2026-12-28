@@ -81,3 +81,43 @@
     zaloha_na_dan_z_prijmu_osoby_u_zamestnavatelu_bez_podepsaneho_prohlaseni: 601
     zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_pred_slevami: 0
     zaloha_na_dan_z_prijmu_osoby_pred_slevami: 601
+
+- name: V prosinci 2026 platí ještě průměrná mzda pro rok 2026
+  period: 2026-12
+  input:
+    hruby_prijem_ze_zamestnani_1: 200000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    # 146901 * 0.15 + 53099 * 0.23, hranice je 3 * 48967
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 34248
+  absolute_error_margin: 0.01
+
+- name: Základ pod hranicí vyšší sazby pro rok 2027 (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 154900
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    # 0.15 * 154900, hranice je 3 * 51663 = 154989
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 23235
+  absolute_error_margin: 0.01
+
+- name: Základ těsně nad hranicí vyšší sazby pro rok 2027 (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 155000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    # 154989 * 0.15 + 11 * 0.23 = 23250.88, zaokrouhleno nahoru
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 23251
+  absolute_error_margin: 0.01
+
+- name: Vyšší sazba u jednoho zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 200000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    # 154989 * 0.15 + 45011 * 0.23 = 33600.88, zaokrouhleno nahoru
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 33601
+  absolute_error_margin: 0.01
