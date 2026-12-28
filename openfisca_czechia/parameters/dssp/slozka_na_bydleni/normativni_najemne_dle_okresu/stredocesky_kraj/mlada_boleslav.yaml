@@ -1,15 +1,23 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Mladá Boleslav
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 9444
+      2027-01-01:
+        value: 9876
   zranitelna:
     values:
       2026-10-01:
+        value: 13310
+      2027-01-01:
         value: 13310
 
 dvouclenna_domacnost:
@@ -17,19 +25,27 @@ dvouclenna_domacnost:
     values:
       2026-10-01:
         value: 12240
+      2027-01-01:
+        value: 12240
   zranitelna:
     values:
       2026-10-01:
         value: 14873
+      2027-01-01:
+        value: 15745
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 13600
+      2027-01-01:
+        value: 13933
   zranitelna:
     values:
       2026-10-01:
+        value: 17643
+      2027-01-01:
         value: 17643
 
 ctyrclenna_domacnost:
@@ -37,17 +53,25 @@ ctyrclenna_domacnost:
     values:
       2026-10-01:
         value: 13600
+      2027-01-01:
+        value: 13933
   zranitelna:
     values:
       2026-10-01:
         value: 17803
+      2027-01-01:
+        value: 19260
 
 peti_nebo_viceclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 16320
+      2027-01-01:
+        value: 16320
   zranitelna:
     values:
       2026-10-01:
         value: 19430
+      2027-01-01:
+        value: 20659

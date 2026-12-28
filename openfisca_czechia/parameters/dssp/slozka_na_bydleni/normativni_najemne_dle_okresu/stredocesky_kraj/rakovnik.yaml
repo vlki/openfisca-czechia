@@ -1,35 +1,51 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Rakovník
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 8584
+      2027-01-01:
+        value: 8880
   zranitelna:
     values:
       2026-10-01:
         value: 11310
+      2027-01-01:
+        value: 11382
 
 dvouclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 10734
+      2027-01-01:
+        value: 10890
   zranitelna:
     values:
       2026-10-01:
         value: 14103
+      2027-01-01:
+        value: 14270
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 13291
+      2027-01-01:
+        value: 13291
   zranitelna:
     values:
       2026-10-01:
+        value: 16884
+      2027-01-01:
         value: 16884
 
 ctyrclenna_domacnost:
@@ -37,9 +53,13 @@ ctyrclenna_domacnost:
     values:
       2026-10-01:
         value: 13291
+      2027-01-01:
+        value: 13291
   zranitelna:
     values:
       2026-10-01:
+        value: 16884
+      2027-01-01:
         value: 16884
 
 peti_nebo_viceclenna_domacnost:
@@ -47,7 +67,11 @@ peti_nebo_viceclenna_domacnost:
     values:
       2026-10-01:
         value: 13291
+      2027-01-01:
+        value: 13291
   zranitelna:
     values:
       2026-10-01:
+        value: 17380
+      2027-01-01:
         value: 17380

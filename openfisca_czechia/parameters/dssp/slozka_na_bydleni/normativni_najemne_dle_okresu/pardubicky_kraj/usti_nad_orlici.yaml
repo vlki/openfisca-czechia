@@ -1,45 +1,65 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Ústí nad Orlicí
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 6208
+      2027-01-01:
+        value: 6690
   zranitelna:
     values:
       2026-10-01:
         value: 9992
+      2027-01-01:
+        value: 10275
 
 dvouclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 9240
+      2027-01-01:
+        value: 9240
   zranitelna:
     values:
       2026-10-01:
         value: 11770
+      2027-01-01:
+        value: 12104
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 10600
+      2027-01-01:
+        value: 10800
   zranitelna:
     values:
       2026-10-01:
         value: 13580
+      2027-01-01:
+        value: 13955
 
 ctyrclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 10600
+      2027-01-01:
+        value: 10800
   zranitelna:
     values:
       2026-10-01:
+        value: 14170
+      2027-01-01:
         value: 14170
 
 peti_nebo_viceclenna_domacnost:
@@ -47,7 +67,11 @@ peti_nebo_viceclenna_domacnost:
     values:
       2026-10-01:
         value: 11220
+      2027-01-01:
+        value: 11220
   zranitelna:
     values:
       2026-10-01:
         value: 14380
+      2027-01-01:
+        value: 14855

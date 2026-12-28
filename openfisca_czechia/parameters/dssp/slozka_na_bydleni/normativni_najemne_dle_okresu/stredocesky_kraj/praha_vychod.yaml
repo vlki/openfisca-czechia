@@ -1,15 +1,23 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Praha-východ
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 11547
+      2027-01-01:
+        value: 11880
   zranitelna:
     values:
       2026-10-01:
+        value: 15310
+      2027-01-01:
         value: 15310
 
 dvouclenna_domacnost:
@@ -17,19 +25,27 @@ dvouclenna_domacnost:
     values:
       2026-10-01:
         value: 14440
+      2027-01-01:
+        value: 15240
   zranitelna:
     values:
       2026-10-01:
         value: 17770
+      2027-01-01:
+        value: 18616
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 15320
+      2027-01-01:
+        value: 16578
   zranitelna:
     values:
       2026-10-01:
+        value: 21150
+      2027-01-01:
         value: 21150
 
 ctyrclenna_domacnost:
@@ -37,9 +53,13 @@ ctyrclenna_domacnost:
     values:
       2026-10-01:
         value: 18110
+      2027-01-01:
+        value: 18655
   zranitelna:
     values:
       2026-10-01:
+        value: 22849
+      2027-01-01:
         value: 22849
 
 peti_nebo_viceclenna_domacnost:
@@ -47,7 +67,11 @@ peti_nebo_viceclenna_domacnost:
     values:
       2026-10-01:
         value: 18110
+      2027-01-01:
+        value: 18655
   zranitelna:
     values:
       2026-10-01:
+        value: 22849
+      2027-01-01:
         value: 22849

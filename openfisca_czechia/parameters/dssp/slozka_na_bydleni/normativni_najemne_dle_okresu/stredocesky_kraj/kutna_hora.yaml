@@ -1,53 +1,77 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Kutná Hora
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 8698
+      2027-01-01:
+        value: 8880
   zranitelna:
     values:
       2026-10-01:
         value: 11635
+      2027-01-01:
+        value: 12135
 
 dvouclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 11440
+      2027-01-01:
+        value: 11979
   zranitelna:
     values:
       2026-10-01:
         value: 14072
+      2027-01-01:
+        value: 14291
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 12600
+      2027-01-01:
+        value: 12600
   zranitelna:
     values:
       2026-10-01:
         value: 16080
+      2027-01-01:
+        value: 16294
 
 ctyrclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 12710
+      2027-01-01:
+        value: 13467
   zranitelna:
     values:
       2026-10-01:
         value: 16080
+      2027-01-01:
+        value: 16294
 
 peti_nebo_viceclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 14820
+      2027-01-01:
+        value: 14820
   zranitelna:
     values:
       2026-10-01:
         value: 19113
+      2027-01-01:
+        value: 19114

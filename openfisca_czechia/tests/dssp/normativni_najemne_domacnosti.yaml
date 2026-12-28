@@ -164,3 +164,102 @@
   output:
     domacnost:
       dssp_normativni_najemne_domacnosti: 11230
+
+- name: Jednočlenná zranitelná domácnost v Praze (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        dssp_je_osoba_zranitelna: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        dssp_okres_bydliste: praha
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 17210
+
+- name: Čtyřčlenná nezranitelná domácnost v okresu Blansko (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        dssp_je_osoba_pracovne_aktivni: true
+        dssp_je_osoba_zranitelna: false
+      dospely2:
+        dssp_je_osoba_zranitelna: true
+      dite1:
+        dssp_je_osoba_zranitelna: true
+      dite2:
+        dssp_je_osoba_zranitelna: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2, dite1, dite2]
+        dssp_okres_bydliste: blansko
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 13446
+
+- name: Tříčlenná nezranitelná domácnost v okresu Ostrava-město (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        dssp_je_osoba_pracovne_aktivni: true
+        dssp_je_osoba_zranitelna: false
+      dospely2:
+        dssp_je_osoba_zranitelna: true
+      dite1:
+        dssp_je_osoba_zranitelna: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2, dite1]
+        dssp_okres_bydliste: ostrava_mesto
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 12050
+
+- name: Pětičlenná zranitelná domácnost v okresu Prachatice, částka se proti roku 2026 nemění (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        dssp_je_osoba_zranitelna: true
+      dospely2:
+        dssp_je_osoba_zranitelna: true
+      dite1:
+        dssp_je_osoba_zranitelna: true
+      dite2:
+        dssp_je_osoba_zranitelna: true
+      dite3:
+        dssp_je_osoba_zranitelna: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2, dite1, dite2, dite3]
+        dssp_okres_bydliste: prachatice
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 14370
+
+- name: Pětičlenná nezranitelná domácnost v okresu Český Krumlov (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        dssp_je_osoba_pracovne_aktivni: true
+        dssp_je_osoba_zranitelna: false
+      dospely2:
+        dssp_je_osoba_zranitelna: true
+      dite1:
+        dssp_je_osoba_zranitelna: true
+      dite2:
+        dssp_je_osoba_zranitelna: true
+      dite3:
+        dssp_je_osoba_zranitelna: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2, dite1, dite2, dite3]
+        dssp_okres_bydliste: cesky_krumlov
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 11820

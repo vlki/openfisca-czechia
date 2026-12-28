@@ -1,35 +1,51 @@
 description: Normativní nájemné pro zranitelné a nezranitelné domácnosti dle počtu členů v okresu Uherské Hradiště
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 284/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje normativní nájemné a normativní nájemné pro domácnost, jejíž všichni členové domácnosti jsou zranitelnými osobami, pro účely dávky státní sociální pomoci pro rok 2027
+      href: https://e-sbirka.gov.cz/sb/2026/284
 
 jednoclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 8880
+      2027-01-01:
+        value: 9296
   zranitelna:
     values:
       2026-10-01:
         value: 11310
+      2027-01-01:
+        value: 11456
 
 dvouclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 11240
+      2027-01-01:
+        value: 11240
   zranitelna:
     values:
       2026-10-01:
         value: 13770
+      2027-01-01:
+        value: 14070
 
 triclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 12101
+      2027-01-01:
+        value: 12154
   zranitelna:
     values:
       2026-10-01:
+        value: 15230
+      2027-01-01:
         value: 15230
 
 ctyrclenna_domacnost:
@@ -37,17 +53,25 @@ ctyrclenna_domacnost:
     values:
       2026-10-01:
         value: 12101
+      2027-01-01:
+        value: 12698
   zranitelna:
     values:
       2026-10-01:
         value: 15230
+      2027-01-01:
+        value: 15370
 
 peti_nebo_viceclenna_domacnost:
   nezranitelna:
     values:
       2026-10-01:
         value: 13320
+      2027-01-01:
+        value: 13320
   zranitelna:
     values:
       2026-10-01:
+        value: 16081
+      2027-01-01:
         value: 16081
