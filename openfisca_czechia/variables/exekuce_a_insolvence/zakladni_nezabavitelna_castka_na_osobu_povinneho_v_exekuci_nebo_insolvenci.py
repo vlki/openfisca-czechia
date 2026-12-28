@@ -19,9 +19,9 @@ class zakladni_nezabavitelna_castka_na_osobu_povinneho_v_exekuci_nebo_insolvenci
         k_1_lednu = period.start.offset("first-of", "year")
 
         zm_jednotlivce = parameters(k_1_lednu).zivotni_minimum.jednotlivec
-        normativni_najemne = parameters(
-            k_1_lednu
-        ).dssp.slozka_na_bydleni.normativni_najemne_dle_velikosti_obce.pro_nezranitelne.jednoclenna_domacnost.obec_70000_obyvatel_a_vice
+        normativni_najemne = osoba(
+            "normativni_najemne_pro_vypocet_srazky_v_exekuci_nebo_insolvenci", period
+        )
         energeticky_pausal = parameters(
             k_1_lednu
         ).dssp.slozka_na_bydleni.energeticky_pausal.jednoclenna_domacnost

@@ -9,3 +9,9 @@
   output:
     zakladni_nezabavitelna_castka_na_osobu_vyzivovanou_v_exekuci_nebo_insolvenci: 3525.375
   absolute_error_margin: 0.01
+
+- name: Základní nezabavitelná částka na osobu vyživovanou (leden 2027)
+  period: 2027-01
+  output:
+    zakladni_nezabavitelna_castka_na_osobu_vyzivovanou_v_exekuci_nebo_insolvenci: 3694.5
+  absolute_error_margin: 0.01

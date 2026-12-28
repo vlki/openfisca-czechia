@@ -49,3 +49,23 @@
   output:
     srazka_v_exekuci_nebo_insolvenci: 1966
   absolute_error_margin: 0.01
+
+- name: Srážka pro jedince s nepřednostní exekucí (leden 2027)
+  period: 2027-01
+  input:
+    cisty_pracovni_prijem_osoby: 20000
+    pocet_exekuci_osoby: 1
+    ma_prednostni_exekuce: false
+  output:
+    srazka_v_exekuci_nebo_insolvenci: 1740
+  absolute_error_margin: 0.01
+
+- name: Srážka pro jedince s nepřednostní exekucí a příjmem nad hranicí, kde se sráží vše (leden 2027)
+  period: 2027-01
+  input:
+    cisty_pracovni_prijem_osoby: 50000
+    pocet_exekuci_osoby: 1
+    ma_prednostni_exekuce: false
+  output:
+    srazka_v_exekuci_nebo_insolvenci: 13328
+  absolute_error_margin: 0.01

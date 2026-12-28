@@ -1,0 +1,13 @@
+- name: Normativní nájemné v obci s alespoň 70 000 obyvateli (říjen 2026)
+  period: 2026-10
+  output:
+    normativni_najemne_pro_vypocet_srazky_v_exekuci_nebo_insolvenci: 9430
+  absolute_error_margin: 0.01
+
+- name: Normativní nájemné jako průměr všech okresů (leden 2027)
+  period: 2027-01
+  output:
+    # Ministerstvo spravedlnosti uvádí průměr na haléře 8 620,32 Kč, model zaokrouhluje na koruny:
+    # https://msp.gov.cz/web/msp/nezabaviteln%C3%A1-%C4%8D%C3%A1stka
+    normativni_najemne_pro_vypocet_srazky_v_exekuci_nebo_insolvenci: 8620
+  absolute_error_margin: 0.01

@@ -41,3 +41,25 @@
   output:
     zakladni_nezabavitelna_castka_osoby_v_exekuci_nebo_insolvenci: 14102
   absolute_error_margin: 0.01
+
+- name: Základní nezabavitelná částka jedince (leden 2027)
+  period: 2027-01
+  output:
+    zakladni_nezabavitelna_castka_osoby_v_exekuci_nebo_insolvenci: 14778
+  absolute_error_margin: 0.01
+
+- name: Základní nezabavitelná částka jedince s 1 vyživovanou osobou (leden 2027)
+  period: 2027-01
+  input:
+    pocet_vyzivovanych_osob_pro_vypocet_srazky_v_exekuci_nebo_insolvenci: 1
+  output:
+    zakladni_nezabavitelna_castka_osoby_v_exekuci_nebo_insolvenci: 18473
+  absolute_error_margin: 0.01
+
+- name: Základní nezabavitelná částka jedince se 2 vyživovanými osobami (leden 2027)
+  period: 2027-01
+  input:
+    pocet_vyzivovanych_osob_pro_vypocet_srazky_v_exekuci_nebo_insolvenci: 2
+  output:
+    zakladni_nezabavitelna_castka_osoby_v_exekuci_nebo_insolvenci: 22167
+  absolute_error_margin: 0.01
