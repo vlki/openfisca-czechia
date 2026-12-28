@@ -87,3 +87,37 @@
         # 900 (zaloha u A) - 2570 (sleva) = 0, plus 4500 (zaloha u B bez slev)
         zaloha_na_dan_z_prijmu_osoby: 4500
         danovy_bonus_osoby: 0
+
+- name: Zálohu u jiného zaměstnavatele daňový bonus nesnižuje (leden 2026)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    osoby:
+      dospely1:
+        hruby_prijem_ze_zamestnani_1: 25000
+        typ_pracovni_smlouvy_zamestnani_1: hpp
+        hruby_prijem_ze_zamestnani_2: 13000
+        typ_pracovni_smlouvy_zamestnani_2: dpp
+        podepsane_prohlaseni_u_zamestnavatele: zamestnavatel_a
+        uplatnuje_danove_zvyhodneni_na_vyzivovane_deti: true
+      dite1:
+        vek: 4
+        je_nezaopatrene_dite: true
+      dite2:
+        vek: 8
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1, dite2]
+  output:
+    osoby:
+      dospely1:
+        # 3750 (zaloha u A) - 2570 (sleva na poplatnika) - 3127 (zvyhodneni) = -1947
+        zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_po_slevach: -1947
+        danovy_bonus_osoby: 1947
+        # -1947 + 1950 (zaloha u B bez slev)
+        zaloha_na_dan_z_prijmu_osoby: 3
+        # 38000 - 3 - 2698 (socialni) - 1710 (zdravotni)
+        cisty_pracovni_prijem_osoby: 33589
+        # 33589 - 1947
+        cisty_pracovni_prijem_osoby_bez_danoveho_bonusu: 31642

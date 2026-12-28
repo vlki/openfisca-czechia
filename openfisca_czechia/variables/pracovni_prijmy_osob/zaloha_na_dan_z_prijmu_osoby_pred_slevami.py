@@ -2,9 +2,6 @@ from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
 from openfisca_czechia.entities import Osoba
-from openfisca_czechia.variables.pracovni_prijmy_osob.zamestnani_sdilena_logika.indexy_zamestnani import (
-    INDEXY_ZAMESTNANI,
-)
 
 
 class zaloha_na_dan_z_prijmu_osoby_pred_slevami(Variable):
@@ -14,18 +11,18 @@ class zaloha_na_dan_z_prijmu_osoby_pred_slevami(Variable):
     label = (
         "Celková záloha na daň z příjmu osoby ze všech zaměstnání před uplatněním slev"
     )
-    documentation = """
-    Součet záloh, které jednotliví zaměstnavatelé spočítají ze svých základů, ještě před
-    uplatněním měsíčních slev na dani podle § 35ba a měsíčního daňového zvýhodnění na
-    vyživované děti. Slevy se uplatní jen ze zálohy u zaměstnavatele s podepsaným
-    prohlášením, výsledek po nich je v zaloha_na_dan_z_prijmu_osoby.
-    """
 
     def formula(osoba, period, parameters):
-        zaloha = 0.0
-        for index in INDEXY_ZAMESTNANI:
-            zaloha = zaloha + osoba(
-                f"zaloha_na_dan_pred_slevami_ze_zamestnani_{index}", period
-            )
+        zaloha_u_zamestnavatele_s_prohlasenim = osoba(
+            "zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_pred_slevami",
+            period,
+        )
+        zaloha_u_zamestnavatelu_bez_prohlaseni = osoba(
+            "zaloha_na_dan_z_prijmu_osoby_u_zamestnavatelu_bez_podepsaneho_prohlaseni",
+            period,
+        )
 
-        return zaloha
+        return (
+            zaloha_u_zamestnavatele_s_prohlasenim
+            + zaloha_u_zamestnavatelu_bez_prohlaseni
+        )

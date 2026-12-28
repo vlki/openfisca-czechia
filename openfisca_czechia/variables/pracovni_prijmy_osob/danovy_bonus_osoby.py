@@ -1,4 +1,4 @@
-from openfisca_core.model_api import where
+from openfisca_core.model_api import max_
 from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
@@ -12,6 +12,9 @@ class danovy_bonus_osoby(Variable):
     label = "Daňový bonus uplatněný u osoby"
 
     def formula(osoba, period, parameters):
-        zaloha_na_dan_z_prijmu = osoba("zaloha_na_dan_z_prijmu_osoby", period)
+        zaloha_u_zamestnavatele_s_prohlasenim = osoba(
+            "zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_po_slevach",
+            period,
+        )
 
-        return where(zaloha_na_dan_z_prijmu < 0, zaloha_na_dan_z_prijmu * -1, 0)
+        return max_(-zaloha_u_zamestnavatele_s_prohlasenim, 0)
