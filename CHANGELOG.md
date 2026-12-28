@@ -1,3 +1,7 @@
+## 2.0.1
+
+* Příklady v README pro leden 2027
+
 ## 2.0.0
 
 * Update openfisca-core na verzi 46
