@@ -2,3 +2,8 @@
   period: 2026-01
   output:
     vyse_pojistneho_pro_samoplatce_zdravotniho_pojisteni: 3024
+
+- name: Výše pojistného pro 2027
+  period: 2027-01
+  output:
+    vyse_pojistneho_pro_samoplatce_zdravotniho_pojisteni: 3362
