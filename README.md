@@ -54,10 +54,10 @@ Soubory modelu najdete ve složce `openfisca_czechia`.
 
 Doporučujeme použít nástroj [uv](https://docs.astral.sh/uv/) pro správu verzí Pythonu a virtuálního prostředí.
 
-Pokud nemáte připravený projekt pomocí uv, pak v nové složce nejdříve spusťte následující příkaz, který i nainstaluje vhodnou verzi Pythonu. Doporučená verze je 3.13, nejnižší podporovaná je 3.9.
+Pokud nemáte připravený projekt pomocí uv, pak v nové složce nejdříve spusťte následující příkaz, který i nainstaluje vhodnou verzi Pythonu. Doporučená verze je 3.15, nejnižší podporovaná je 3.11.
 
 ```sh
-uv init --python 3.13
+uv init --python 3.15
 ```
 
 Následně přidejte do projektu balíček `openfisca-czechia`.
@@ -175,7 +175,7 @@ Vypočti mi pomocí OpenFiscy výši exekuční srážky a výši DSSP u domácn
 Balíček jde spustit jako webový server například pomocí [uv](https://docs.astral.sh/uv/) následujícím způsobem:
 
 ```sh
-uv run --python 3.13 --with openfisca-core --with openfisca-czechia openfisca serve
+uv run --python 3.15 --with openfisca-core --with openfisca-czechia openfisca serve
 ```
 
 To spustí webový server na lokálním portu 5000, tj. http://localhost:5000.

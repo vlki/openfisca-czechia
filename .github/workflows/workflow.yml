@@ -9,8 +9,8 @@ on:
 
 
 env:
-  DEFAULT_PYTHON_VERSION: &upper_pyver 3.13.14
-  MIN_PYTHON_VERSION: &min_pyver 3.10.20
+  DEFAULT_PYTHON_VERSION: &upper_pyver 3.15.3
+  MIN_PYTHON_VERSION: &min_pyver 3.11.18
 
 jobs:
   build:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        python-version: [*min_pyver, *upper_pyver]
+        python-version: [*min_pyver, 3.14.11, *upper_pyver]
     steps:
       - name: Checkout
         uses: actions/checkout@v7

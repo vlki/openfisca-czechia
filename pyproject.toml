@@ -1,6 +1,6 @@
 [project]
 name = "openfisca-czechia"
-version = "1.1.0"
+version = "2.0.0"
 description = "Czech tax and benefit model for OpenFisca"
 readme = "README.md"
 keywords = ["microsimulation", "tax", "benefit", "rac", "rules-as-code", "czechia"]
@@ -12,19 +12,19 @@ classifiers = [
     "License :: OSI Approved :: GNU Affero General Public License v3",
     "Operating System :: POSIX",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
-requires-python = ">= 3.9"
+requires-python = ">= 3.11"
 dependencies = [
-    "openfisca-core[web-api] >= 44.0.0, < 45",
-    "numpy >= 1.26.0, < 2.5.0"
+    "openfisca-core[web-api] >= 46.1.1, < 47",
+    "numpy >= 1.26.0, < 3"
 ]
 
 [project.urls]

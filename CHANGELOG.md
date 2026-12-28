@@ -1,3 +1,10 @@
+## 2.0.0
+
+* Update openfisca-core na verzi 46
+* Podpora Pythonu 3.14 a 3.15
+* Podpora numpy 2.5 a novějších
+* Konec podpory Pythonu 3.9 a 3.10, nejnižší podporovaná verze je 3.11
+
 ## 1.1.0
 
 Legislativa pro rok 2027:
