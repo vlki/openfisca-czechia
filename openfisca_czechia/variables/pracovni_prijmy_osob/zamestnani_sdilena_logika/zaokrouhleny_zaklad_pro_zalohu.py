@@ -8,7 +8,8 @@ HRANICE_ZAOKROUHLENI_ZAKLADU_ZALOHY = 100
 
 
 def zaokrouhleny_zaklad_pro_zalohu(zaklad):
-    """Zaokrouhlení základu pro výpočet zálohy podle § 38h odst. 1.
+    """Zaokrouhlení základu pro výpočet zálohy podle § 38h odst. 1 zákona
+    č. 586/1992 Sb. o daních z příjmů.
 
     Základ do 100 Kč se zaokrouhluje na celé koruny nahoru, nad 100 Kč na celé
     stokoruny nahoru. Nejdřív děláme round na 2 desetinná místa, aby se

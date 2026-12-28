@@ -13,8 +13,8 @@ def uhrn_prijmu_z_typu_smlouvy_u_stejneho_zamestnavatele(
 ):
     """Úhrn příjmů ze zaměstnání daného typu smlouvy u téhož zaměstnavatele.
 
-    Zákon o nemocenském pojištění i § 6 odst. 4 zákona o daních z příjmů testují
-    své limity na úhrnu u téhož plátce, ne na jednotlivé smlouvě.
+    Zákon o nemocenském pojištění i § 6 odst. 4 zákona č. 586/1992 Sb. o daních
+    z příjmů testují své limity na úhrnu u téhož plátce, ne na jednotlivé smlouvě.
 
     Výsledek nezávisí na typu smlouvy zaměstnání se zadaným indexem, jen na jeho
     zaměstnavateli. Dvě zaměstnání u téhož zaměstnavatele proto mají tento úhrn

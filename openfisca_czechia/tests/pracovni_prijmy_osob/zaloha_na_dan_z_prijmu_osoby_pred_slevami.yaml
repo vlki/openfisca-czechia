@@ -59,3 +59,25 @@
   output:
     zaloha_na_dan_z_prijmu_osoby_pred_slevami: 0
   absolute_error_margin: 0.01
+
+- name: Podlimitní DPP bez podepsaného prohlášení u zaměstnavatele se od 2027 daní zálohou ze samostatného základu
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10001
+    typ_pracovni_smlouvy_zamestnani_1: dpp
+    podepsane_prohlaseni_u_zamestnavatele: zadny
+  output:
+    # 0.15 * 10001 = 1500.15, zaokrouhleno nahoru
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 1501
+
+- name: Podlimitní DPČ bez podepsaného prohlášení u zaměstnavatele se od 2027 daní zálohou ze samostatného základu
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 4001
+    typ_pracovni_smlouvy_zamestnani_1: dpc
+    podepsane_prohlaseni_u_zamestnavatele: zadny
+  output:
+    # 0.15 * 4000 = 600.15, zaokrouhleno nahoru
+    zaloha_na_dan_z_prijmu_osoby_u_zamestnavatelu_bez_podepsaneho_prohlaseni: 601
+    zaloha_na_dan_z_prijmu_osoby_u_zamestnavatele_s_podepsanym_prohlasenim_pred_slevami: 0
+    zaloha_na_dan_z_prijmu_osoby_pred_slevami: 601

@@ -47,3 +47,15 @@
     # 0.15 * 4000
     srazkova_dan_z_prijmu_osoby: 600
   absolute_error_margin: 0.01
+
+- name: Srážková daň u DPP i DPČ je od 2027 nulová a daní se zálohou
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: dpp
+    hruby_prijem_ze_zamestnani_2: 4000
+    typ_pracovni_smlouvy_zamestnani_2: dpc
+    podepsane_prohlaseni_u_zamestnavatele: zadny
+  output:
+    srazkova_dan_z_prijmu_osoby: 0
+  absolute_error_margin: 0.01

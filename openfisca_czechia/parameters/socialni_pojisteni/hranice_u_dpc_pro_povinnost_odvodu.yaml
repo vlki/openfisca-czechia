@@ -2,5 +2,11 @@ description: Hranice u DPČ pro povinnost odvodů sociálního pojištění
 values:
   2026-01-01:
     value: 4500
+  2027-01-01:
+    value: 5000
 metadata:
   unit: currency-CZK
+  reference:
+    2027-01-01:
+      title: Sdělení č. 186/2026 Sb. Ministerstva práce a sociálních věcí, kterým se vyhlašuje zvýšení částky rozhodné pro účast zaměstnanců na nemocenském pojištění
+      href: https://e-sbirka.gov.cz/sb/2026/186

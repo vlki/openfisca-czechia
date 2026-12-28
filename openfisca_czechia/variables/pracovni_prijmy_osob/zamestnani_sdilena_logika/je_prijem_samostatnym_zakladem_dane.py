@@ -5,20 +5,14 @@ from openfisca_czechia.variables.pracovni_prijmy_osob.zamestnani_sdilena_logika.
 )
 
 
-def podleha_prijem_srazkove_dani(osoba, period, parameters, index):
-    """Zda příjem ze zaměstnání se zadaným indexem podléhá srážkové dani.
+def je_prijem_samostatnym_zakladem_dane(osoba, period, parameters, index):
+    """Zda je příjem ze zaměstnání samostatným základem pro výpočet zálohy na daň,
+    případně dříve pro výpočet srážkové daně.
 
-    Podle § 6 odst. 4 zákona o daních z příjmů je příjem samostatným základem daně
-    pro daň vybíranou srážkou, pokud zaměstnanec u tohoto plátce neučinil prohlášení
-    k dani a zároveň úhrnná výše příjmů u téhož plátce za kalendářní měsíc nedosáhne
-    částky rozhodné pro účast na nemocenském pojištění.
-
-    Pro DPP a pro ostatní příjmy (HPP a DPČ) platí dvě samostatné hranice, které se
-    nesčítají a nelze je navzájem kompenzovat. Zdroj:
-    https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/informace-stanoviska-a-sdeleni/2017/sdeleni-pro-platce-dane-ze-zavisle-cinnosti-a-tvurce-mzdovych-programu-k-6-odst-4-zakona-o-danich-z-prijmu
-
-    Aktuálně v kódu ignorujeme počítání hranice u HPP, protože nepředpokládáme, že
-    HPP s tak malým příjmem a bez podepsaného prohlášení může nastat.
+    Podle § 6 odst. 4 zákona o daních z příjmů je příjem samostatným základem pro
+    výpočet zálohy či srážkové daně, pokud zaměstnanec u tohoto plátce neučinil
+    prohlášení k dani a zároveň úhrnná výše příjmů u téhož plátce za kalendářní
+    měsíc nedosáhne částky rozhodné pro účast na nemocenském pojištění.
     """
     hruby_prijem = osoba(f"hruby_prijem_ze_zamestnani_{index}", period)
     typ_pracovni_smlouvy = osoba(f"typ_pracovni_smlouvy_zamestnani_{index}", period)
@@ -49,7 +43,7 @@ def podleha_prijem_srazkove_dani(osoba, period, parameters, index):
             uhrn_prijmu_z_dpp < hranice_u_dpp,
             uhrn_prijmu_z_dpc < hranice_u_dpc,
         ],
-        # u HPP aktuálně nikdy neaplikujeme srážkovou daň
+        # u HPP aktuálně samostatný základ daně nikdy neaplikujeme
         default=False,
     )
 

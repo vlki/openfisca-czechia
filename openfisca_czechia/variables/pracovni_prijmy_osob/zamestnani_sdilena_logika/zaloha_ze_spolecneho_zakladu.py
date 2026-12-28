@@ -5,11 +5,12 @@ from openfisca_czechia.variables.pracovni_prijmy_osob.zamestnani_sdilena_logika.
 )
 
 
-def zaloha_pred_slevami(zaklad, period, parameters):
-    """Záloha na daň z příjmu ze zadaného základu, před uplatněním slev.
+def zaloha_ze_spolecneho_zakladu(zaklad, period, parameters):
+    """Záloha na daň ze společného základu daně, před uplatněním slev.
 
-    Sazby a jejich hranice podle § 38h odst. 2, zaokrouhlení zálohy na celé
-    koruny nahoru podle § 38h odst. 3.
+    Sazby a jejich hranice podle § 38h odst. 2 zákona č. 586/1992 Sb.
+    o daních z příjmů, zaokrouhlení zálohy na celé koruny nahoru podle
+    § 38h odst. 3.
     """
     zaklad_po_zaokrouhleni = zaokrouhleny_zaklad_pro_zalohu(zaklad)
 
