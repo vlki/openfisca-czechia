@@ -2,9 +2,14 @@ description: Částka existenčního minima osoby
 values:
   2023-10-01:
     value: 2020
+  2026-10-01:
+    value: 3130
 metadata:
   unit: currency-CZK
   reference:
     2023-10-01:
       title: § 5 odst. 1 zákona č. 110/2006 Sb., o životním a existenčním minimu
       href: https://e-sbirka.gov.cz/sb/2006/110/2026-03-31#par_5-odst_1
+    2026-10-01:
+      title: Zákon č. 152/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o dávce státní sociální pomoci
+      href: https://e-sbirka.gov.cz/sb/2025/152
