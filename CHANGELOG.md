@@ -1,3 +1,23 @@
+## 1.1.0
+
+Legislativa pro rok 2027:
+
+* minimální mzda 24 900 Kč
+* průměrná hrubá mzda 51 663 Kč
+* pojistné samoplátce zdravotního pojištění 3 362 Kč
+* hranice pro odvody 12 500 Kč u DPP a 5 000 Kč u DPČ
+* příjmy z dohod pod hranicí se daní zálohou místo srážky (zákon č. 360/2025 Sb.)
+* sleva na studenta 335 Kč měsíčně (zákon č. 180/2026 Sb.)
+* normativní nájemné DSSP podle okresů pro rok 2027 (sdělení č. 284/2026 Sb.)
+* změna výpočtu základní nezabavitelné částky, nově 14 778 Kč, a hranice pro srážky bez omezení, nově 32 840 Kč (nařízení vlády č. 297/2026 Sb.)
+
+Opravy:
+
+* existenční minimum 3 130 Kč od 1. 10. 2026
+* slevy na dani a daňový bonus se počítají jen u zaměstnavatele s podepsaným prohlášením
+* daňové zvýhodnění na dítě jen do dovršení 26 let
+* pečující rodič je zranitelný jen do dovršení 4, resp. 15 let dítěte (do září 2026 7 let)
+
 ## 1.0.1
 
 * Změna development status z Alpha na Production/Stable
