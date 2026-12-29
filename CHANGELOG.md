@@ -1,3 +1,12 @@
+## 2.1.0
+
+Opravy DSSP:
+
+* částka za tuhá paliva je 1,4násobná, pokud jsou všichni členové domácnosti zranitelní
+* domácnost bez zranitelné a pracovně aktivní osoby má nulové náklady na bydlení, a tedy i nulovou dávku
+* složka na živobytí nemůže být záporná a snižovat ostatní složky dávky
+* nezaopatřeným dětem se do rozhodného příjmu nezapočítává jen pracovní příjem, ostatní příjmy (např. sirotčí důchod nebo výživné) se započítávají
+
 ## 2.0.1
 
 * Příklady v README pro leden 2027
