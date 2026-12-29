@@ -5,7 +5,7 @@ from openfisca_czechia.entities import Domacnost
 
 
 class dssp_jsou_vsechny_osoby_v_domacnosti_zranitelne(Variable):
-    value_type = float
+    value_type = bool
     entity = Domacnost
     definition_period = MONTH
     label = "Zda jsou všechny osoby v domácnosti zranitelné v rámci DSSP"
