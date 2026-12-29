@@ -1,3 +1,7 @@
+# Nepublikované změny
+
+* mateřská se započítává do příjmu zohledňovaného pro pracovní bonus DSSP (§ 40 odst. 2 písm. c) zákona č. 151/2025 Sb.)
+
 ## 2.2.0
 
 * zaměstnanci se starobním důchodem mají slevu 6,5 % na sociálním pojištění (§ 7d a § 7e zákona č. 589/1992 Sb.), model předpokládá, že ji využívají všichni

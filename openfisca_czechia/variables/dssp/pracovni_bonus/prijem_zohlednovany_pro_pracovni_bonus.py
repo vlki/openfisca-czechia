@@ -37,11 +37,11 @@ class dssp_prijem_zohlednovany_pro_pracovni_bonus(Variable):
         )
 
         return (
-            # Zohledňovaný příjem je částí rozhodného příjmu (§ 40 odst. 2 zákona
-            # 151/2025 Sb.), takže pracovní příjem vstupuje do součtu stejně
-            # omezený zdola na nule jako v rozhodném příjmu
             domacnost.sum(pracovni_prijmy_bez_nezaopat_deti)
+            # Dávky nemocenského pojištění (§ 40 odst. 2 písm. c)), patří mezi ně
+            # i peněžitá pomoc v mateřství (§ 4 zákona 187/2006 Sb.)
             + suma_pro_domacnost("nemocenska")
+            + suma_pro_domacnost("materska")
             + suma_pro_domacnost("odmena_pestouna")
             + domacnost.sum(rodicovske_prispevky_jen_navazujici_na_materskou)
         )
