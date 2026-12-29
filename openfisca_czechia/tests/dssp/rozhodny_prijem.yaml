@@ -72,3 +72,41 @@
       # Podle § 4 odst. 3 zákona 151/2025 Sb. nelze příjem snížit o ztrátu
       # z jiného druhu příjmů, důchod tedy zůstává celý
       dssp_rozhodny_prijem: 20000
+
+- name: Sirotčí důchod a výživné nezaopatřeného dítěte se do rozhodného příjmu započítávají (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        cisty_pracovni_prijem_osoby: 20000
+      dite1:
+        je_nezaopatrene_dite: true
+        vek: 10
+        invalidni_vdovecky_sirotci_duchody: 7238
+        vyzivne_na_deti: 3000
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1]
+  output:
+    domacnost:
+      dssp_rozhodny_prijem: 30238
+
+- name: Z příjmů nezaopatřeného dítěte se vynechá jen pracovní příjem (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        cisty_pracovni_prijem_osoby: 20000
+      dite1:
+        je_nezaopatrene_dite: true
+        vek: 17
+        cisty_pracovni_prijem_osoby: 8000
+        invalidni_vdovecky_sirotci_duchody: 7238
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1]
+  output:
+    domacnost:
+      dssp_rozhodny_prijem: 27238
