@@ -1,6 +1,6 @@
 [project]
 name = "openfisca-czechia"
-version = "2.2.0"
+version = "3.0.0"
 description = "Czech tax and benefit model for OpenFisca"
 readme = "README.md"
 keywords = ["microsimulation", "tax", "benefit", "rac", "rules-as-code", "czechia"]
