@@ -1,0 +1,10 @@
+description: Násobek životního minima domácnosti, do kterého se započítává částka za tuhá paliva
+metadata:
+  unit: /1
+  reference:
+    2025-10-01:
+      title: § 26 odst. 4 zákona č. 151/2025 Sb., o dávce státní sociální pomoci
+      href: https://e-sbirka.gov.cz/sb/2025/151/2026-03-31#par_26-odst_4
+values:
+  2025-10-01:
+    value: 1.43

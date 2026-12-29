@@ -17,9 +17,16 @@ class dssp_naklady_na_energie(Variable):
             "vyuziva_domacnost_tuha_paliva", period
         )
 
+        vsechny_osoby_zranitelne = domacnost(
+            "dssp_jsou_vsechny_osoby_v_domacnosti_zranitelne", period
+        )
+
+        parametry_slozky = parameters(period).dssp.slozka_na_bydleni
+
         rozhodny_prijem = domacnost("dssp_rozhodny_prijem", period)
-        hranice_rozhodneho_prijmu_pro_tuha_paliva = 1.43 * domacnost(
-            "zivotni_minimum_domacnosti", period
+        hranice_rozhodneho_prijmu_pro_tuha_paliva = (
+            parametry_slozky.nasobek_zivotniho_minima_jako_hranice_rozhodneho_prijmu_pro_tuha_paliva
+            * domacnost("zivotni_minimum_domacnosti", period)
         )
         rozhodny_prijem_pod_hranici_pro_tuha_paliva = (
             rozhodny_prijem < hranice_rozhodneho_prijmu_pro_tuha_paliva
@@ -45,11 +52,20 @@ class dssp_naklady_na_energie(Variable):
             ],
             default="",
         )
-        naklady_na_energie_tuha_paliva = parameters(
-            period
-        ).dssp.slozka_na_bydleni.naklady_na_energie_spojene_s_uzivanim_tuhych_paliv[
-            klic_velikosti_domacnosti
-        ]
+
+        naklady_na_energie_tuha_paliva = (
+            parametry_slozky.naklady_na_energie_spojene_s_uzivanim_tuhych_paliv[
+                klic_velikosti_domacnosti
+            ]
+        )
+
+        # Jsou-li zranitelní všichni členové domácnosti, částka se násobí
+        # (§ 26 odst. 5 zákona 151/2025 Sb.)
+        naklady_na_energie_tuha_paliva = naklady_na_energie_tuha_paliva * where(
+            vsechny_osoby_zranitelne,
+            parametry_slozky.naklady_na_energie_spojene_s_uzivanim_tuhych_paliv_pro_zranitelne,
+            1,
+        )
 
         return where(
             vyuziva_domacnost_tuha_paliva & rozhodny_prijem_pod_hranici_pro_tuha_paliva,
