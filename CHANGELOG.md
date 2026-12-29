@@ -1,3 +1,7 @@
+## 3.0.1
+
+* údaj, zda jsou všechny osoby v domácnosti zranitelné v rámci DSSP, vrací API jako `true`/`false` místo `1.0`/`0.0`
+
 ## 3.0.0
 
 * **nekompatibilní změna:** místo údaje, zda má osoba průkaz ZTP/P, se nově zadává druh průkazu osoby se zdravotním postižením (bez průkazu, TP, ZTP nebo ZTP/P)
