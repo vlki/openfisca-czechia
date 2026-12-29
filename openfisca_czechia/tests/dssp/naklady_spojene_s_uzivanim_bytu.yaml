@@ -32,3 +32,17 @@
   output:
     domacnost:
       dssp_naklady_spojene_s_uzivanim_bytu: 2380
+
+- name: Domácnost bez zranitelné a pracovně aktivní osoby má nulové náklady spojené s užíváním bytu (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+  output:
+    domacnost:
+      dssp_naklady_spojene_s_uzivanim_bytu: 0

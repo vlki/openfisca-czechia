@@ -263,3 +263,33 @@
   output:
     domacnost:
       dssp_normativni_najemne_domacnosti: 11820
+
+- name: Domácnost bez zranitelné a pracovně aktivní osoby má nulové normativní nájemné (leden 2026)
+  absolute_error_margin: 0.01
+  period: 2026-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        dssp_velikost_obce_bydliste: praha_a_brno
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 0
+
+- name: Domácnost bez zranitelné a pracovně aktivní osoby má nulové normativní nájemné (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        dssp_okres_bydliste: praha
+  output:
+    domacnost:
+      dssp_normativni_najemne_domacnosti: 0

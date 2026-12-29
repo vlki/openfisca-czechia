@@ -1,4 +1,4 @@
-from openfisca_core.model_api import where
+from openfisca_core.model_api import max_, where
 from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
@@ -29,11 +29,16 @@ class dssp_slozka_na_zivobyti(Variable):
             * parametry_slozky.odecitany_nasobek_rozhodneho_prijmu_ve_vypoctu
         )
 
+        # Složka nemůže být záporná, jinak by snižovala ostatní složky dávky
+        vyse_slozky = max_(
+            soucet_castek_na_zivotni_potreby - rozhodny_prijem_po_odecteni_casti, 0
+        )
+
         return where(
             (
                 rozhodny_prijem
                 <= hranice_rozhodneho_prijmu_pod_kterou_je_slozka_soucasti_davky
             ),
-            soucet_castek_na_zivotni_potreby - rozhodny_prijem_po_odecteni_casti,
+            vyse_slozky,
             0,
         )

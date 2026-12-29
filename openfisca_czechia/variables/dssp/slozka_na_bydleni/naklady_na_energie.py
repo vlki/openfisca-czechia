@@ -67,8 +67,10 @@ class dssp_naklady_na_energie(Variable):
             1,
         )
 
-        return where(
+        naklady_na_energie_vcetne_tuhych_paliv = where(
             vyuziva_domacnost_tuha_paliva & rozhodny_prijem_pod_hranici_pro_tuha_paliva,
             naklady_na_energie + naklady_na_energie_tuha_paliva,
             naklady_na_energie,
         )
+
+        return where(pocet_osob == 0, 0, naklady_na_energie_vcetne_tuhych_paliv)

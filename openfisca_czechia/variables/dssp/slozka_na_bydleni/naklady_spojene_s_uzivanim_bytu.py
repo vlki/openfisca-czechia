@@ -48,8 +48,10 @@ class dssp_naklady_spojene_s_uzivanim_bytu(Variable):
             klic_velikosti_domacnosti
         ]
 
-        return where(
+        naklady = where(
             vsechny_osoby_zranitelne,
             naklady_pro_zranitelne,
             naklady_pro_nezranitelne,
         )
+
+        return where(pocet_osob == 0, 0, naklady)

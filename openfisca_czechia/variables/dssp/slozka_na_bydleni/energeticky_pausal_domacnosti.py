@@ -50,4 +50,4 @@ class dssp_energeticky_pausal_domacnosti(Variable):
             1,
         )
 
-        return energeticky_pausal_domacnosti
+        return where(pocet_osob == 0, 0, energeticky_pausal_domacnosti)

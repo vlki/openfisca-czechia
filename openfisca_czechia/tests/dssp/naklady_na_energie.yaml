@@ -127,3 +127,19 @@
     domacnost:
       # 1000 + 2000
       dssp_naklady_na_energie: 3000
+
+- name: Domácnost bez zranitelné a pracovně aktivní osoby má nulové náklady na energie (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        naklady_na_energie: 5000
+        vyuziva_domacnost_tuha_paliva: true
+  output:
+    domacnost:
+      dssp_naklady_na_energie: 0

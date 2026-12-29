@@ -58,11 +58,13 @@ class dssp_normativni_najemne_domacnosti(Variable):
             klic_velikosti_domacnosti
         ][velikost_obce_bydliste]
 
-        return where(
+        normativni_najemne = where(
             vsechny_osoby_zranitelne,
             normativni_najemne_pro_zranitelne,
             normativni_najemne_pro_nezranitelne,
         )
+
+        return where(pocet_osob == 0, 0, normativni_najemne)
 
     def formula_2026_10_01(domacnost, period, parameters):
         """
@@ -127,9 +129,11 @@ class dssp_normativni_najemne_domacnosti(Variable):
         # astype(int) převede na číslo tak, že nezranitelná domácnost je 0 a zranitelná 1
         index_zranitelnosti = vsechny_osoby_zranitelne.astype(int)
 
-        return normativy_dle_okresu_velikosti_a_zranitelnosti[
+        normativni_najemne = normativy_dle_okresu_velikosti_a_zranitelnosti[
             # Okres takto zadaný se použije jako číselný index
             okres_bydliste,
             index_velikosti,
             index_zranitelnosti,
         ]
+
+        return where(pocet_osob == 0, 0, normativni_najemne)

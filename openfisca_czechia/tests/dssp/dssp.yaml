@@ -116,3 +116,148 @@
       # Pracovní bonus 0
       dssp: 5430
   absolute_error_margin: 0.01
+
+- name: Jednočlenná domácnost bez zranitelné a pracovně aktivní osoby v nájmu (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: najemni_podnajemni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_slozka_na_bydleni: 0
+      dssp_slozka_na_zivobyti: 0
+      dssp: 0
+
+- name: Jednočlenná domácnost bez zranitelné a pracovně aktivní osoby ve vlastním bytě (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: vlastni_druzstevni_sluzebni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_slozka_na_bydleni: 0
+      dssp_slozka_na_zivobyti: 0
+      dssp: 0
+
+- name: Jednočlenná domácnost bez zranitelné a pracovně aktivní osoby s jiným příjmem (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        jine_prijmy: 5000
+    domacnosti:
+      domacnost:
+        clenove: [dospely1]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: najemni_podnajemni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_slozka_na_bydleni: 0
+      dssp_slozka_na_zivobyti: 0
+      dssp: 0
+
+- name: Dvoučlenná domácnost bez zranitelné a pracovně aktivní osoby (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+      dospely2:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: najemni_podnajemni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_slozka_na_bydleni: 0
+      dssp_slozka_na_zivobyti: 0
+      dssp: 0
+
+- name: Uchazeč o zaměstnání s pracovně neaktivním partnerem (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        je_registrovana_na_uradu_prace: true
+      dospely2:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: najemni_podnajemni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_slozka_na_bydleni: 16569
+      dssp_slozka_na_zivobyti: 5000
+      dssp: 21569
+
+- name: Pracující s pracovně neaktivním partnerem nemá zápornou složku na živobytí (leden 2027)
+  absolute_error_margin: 0.01
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        hruby_prijem_ze_zamestnani_1: 14000
+        typ_pracovni_smlouvy_zamestnani_1: hpp
+        je_podepsane_prohlaseni_k_dani_u_zamestnani_1: true
+      dospely2:
+        vek: 40
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dospely2]
+        typ_bydleni: byt_nebo_rodinny_dum
+        vztah_k_nemovitosti: najemni_podnajemni
+        dssp_okres_bydliste: praha
+        naklady_na_najemne: 12000
+        dalsi_poplatky_spojene_s_bydlenim: 2000
+        naklady_na_energie: 5000
+  output:
+    domacnost:
+      dssp_rozhodny_prijem: 10904
+      dssp_slozka_na_bydleni: 13297.8
+      dssp_slozka_na_zivobyti: 0
+      dssp_pracovni_bonus: 4361.6
+      dssp: 17660
