@@ -39,7 +39,7 @@
   period: 2026-01
   input:
     stupen_invalidity: stupen_3
-    ma_prukaz_ztpp: true
+    ma_prukaz_ozp: ztpp
   output:
     sleva_na_invaliditu: 420
     sleva_na_prukaz_ztpp: 1345
@@ -88,4 +88,20 @@
     studuje_prezencni_doktorsky_program: true
   output:
     sleva_na_studenta: 0
+  absolute_error_margin: 0.01
+
+- name: Na průkaz TP sleva na dani není (leden 2027)
+  period: 2027-01
+  input:
+    ma_prukaz_ozp: tp
+  output:
+    sleva_na_prukaz_ztpp: 0
+  absolute_error_margin: 0.01
+
+- name: Na průkaz ZTP sleva na dani není (leden 2027)
+  period: 2027-01
+  input:
+    ma_prukaz_ozp: ztp
+  output:
+    sleva_na_prukaz_ztpp: 0
   absolute_error_margin: 0.01

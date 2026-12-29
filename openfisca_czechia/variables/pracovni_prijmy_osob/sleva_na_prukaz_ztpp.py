@@ -3,6 +3,7 @@ from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
 from openfisca_czechia.entities import Osoba
+from openfisca_czechia.variables.ma_prukaz_ozp import PrukazOzp
 
 
 class sleva_na_prukaz_ztpp(Variable):
@@ -17,6 +18,6 @@ class sleva_na_prukaz_ztpp(Variable):
     """
 
     def formula(osoba, period, parameters):
-        ma_prukaz_ztpp = osoba("ma_prukaz_ztpp", period)
+        ma_prukaz_ztpp = osoba("ma_prukaz_ozp", period) == PrukazOzp.ztpp
 
         return where(ma_prukaz_ztpp, parameters(period).dpfo.sleva_na_prukaz_ztpp, 0)

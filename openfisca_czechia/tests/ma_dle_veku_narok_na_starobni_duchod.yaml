@@ -1,0 +1,13 @@
+- name: Osoba pod důchodovým věkem (leden 2027)
+  period: 2027-01
+  input:
+    vek: 64
+  output:
+    ma_dle_veku_narok_na_starobni_duchod: false
+
+- name: Osoba v důchodovém věku (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+  output:
+    ma_dle_veku_narok_na_starobni_duchod: true

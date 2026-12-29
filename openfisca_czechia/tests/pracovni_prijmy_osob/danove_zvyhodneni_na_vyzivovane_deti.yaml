@@ -44,7 +44,7 @@
       dite1:
         vek: 4
         je_nezaopatrene_dite: true
-        ma_prukaz_ztpp: true
+        ma_prukaz_ozp: ztpp
       dite2:
         vek: 8
         je_nezaopatrene_dite: true
@@ -68,11 +68,11 @@
       dite1:
         vek: 4
         je_nezaopatrene_dite: true
-        ma_prukaz_ztpp: true
+        ma_prukaz_ozp: ztpp
       dite2:
         vek: 8
         je_nezaopatrene_dite: true
-        ma_prukaz_ztpp: true
+        ma_prukaz_ozp: ztpp
       dite3:
         vek: 11
         je_nezaopatrene_dite: true
@@ -102,11 +102,11 @@
       dite1:
         vek: 4
         je_nezaopatrene_dite: true
-        ma_prukaz_ztpp: true
+        ma_prukaz_ozp: ztpp
       dite2:
         vek: 8
         je_nezaopatrene_dite: true
-        ma_prukaz_ztpp: true
+        ma_prukaz_ozp: ztpp
       dite3:
         vek: 11
         je_nezaopatrene_dite: true

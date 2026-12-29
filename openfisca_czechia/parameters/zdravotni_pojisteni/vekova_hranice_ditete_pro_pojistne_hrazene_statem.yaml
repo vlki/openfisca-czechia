@@ -1,0 +1,10 @@
+description: Stát platí zdravotní pojištění za osobu pečující o dítě mladší než tento věk
+values:
+  2026-01-01:
+    value: 7
+metadata:
+  unit: year
+  reference:
+    2026-01-01:
+      title: § 7 odst. 1 písm. k) zákona č. 48/1997 Sb., o veřejném zdravotním pojištění
+      href: https://e-sbirka.gov.cz/sb/1997/48/2026-01-01#par_7-odst_1-pism_k

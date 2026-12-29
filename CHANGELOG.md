@@ -1,6 +1,10 @@
 # Nepublikované změny
 
+* **nekompatibilní změna:** místo údaje, zda má osoba průkaz ZTP/P, se nově zadává druh průkazu osoby se zdravotním postižením (bez průkazu, TP, ZTP nebo ZTP/P)
 * mateřská se započítává do příjmu zohledňovaného pro pracovní bonus DSSP (§ 40 odst. 2 písm. c) zákona č. 151/2025 Sb.)
+* určení, zda za osobu platí zdravotní pojištění stát, rozlišuje zaměstnané a nezaměstnané (§ 7 zákona č. 48/1997 Sb.) a nově zahrnuje uchazeče o zaměstnání, příjemce příspěvku na péči ve stupni II až IV, pečovatele, osoby s invaliditou 3. stupně, rodiče pečující o dítě do 7 let a osoby s dítětem v pěstounské péči nebo svěřenectví do 2 let, u nezaměstnaných i příjemce nemocenské, osoby v důchodovém věku a prezenční doktorandy
+* doplatek do minimálního zdravotního pojištění neplatí ani držitelé průkazu ZTP a osoby v důchodovém věku (§ 3 odst. 8 zákona č. 592/1992 Sb.)
+* model nově určuje, zda osoba dosáhla důchodového věku, zjednodušeně od 65 let, údaj jde zadat i ručně
 
 ## 2.2.0
 

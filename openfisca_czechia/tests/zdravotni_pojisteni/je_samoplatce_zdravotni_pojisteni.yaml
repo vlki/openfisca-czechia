@@ -43,3 +43,31 @@
     osoby:
       dospely1:
         je_samoplatce_zdravotniho_pojisteni: True
+
+- name: Pečovatel bez zaměstnání není samoplátce (leden 2027)
+  period: 2027-01
+  input:
+    pecovatel_uvedeny_v_prispevku_na_peci: true
+  output:
+    je_samoplatce_zdravotniho_pojisteni: false
+
+- name: Příjemce nemocenské bez zaměstnání není samoplátce (leden 2027)
+  period: 2027-01
+  input:
+    nemocenska: 12000
+  output:
+    je_samoplatce_zdravotniho_pojisteni: false
+
+- name: Osoba v důchodovém věku bez důchodu není samoplátce (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+  output:
+    je_samoplatce_zdravotniho_pojisteni: false
+
+- name: Držitel průkazu ZTP bez zaměstnání je samoplátce (leden 2027)
+  period: 2027-01
+  input:
+    ma_prukaz_ozp: ztp
+  output:
+    je_samoplatce_zdravotniho_pojisteni: true

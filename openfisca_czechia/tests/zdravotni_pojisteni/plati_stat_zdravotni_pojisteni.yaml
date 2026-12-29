@@ -64,3 +64,287 @@
     osoby:
       dospely1:
         plati_stat_zdravotni_pojisteni: True
+
+- name: Stát platí za uchazeče o zaměstnání bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    je_registrovana_na_uradu_prace: true
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za uchazeče o zaměstnání i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    je_registrovana_na_uradu_prace: true
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za příjemce příspěvku na péči ve stupni II bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_peci: 6000
+    stupen_zavislosti_prispevku_na_peci: stupen_2
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za příjemce příspěvku na péči ve stupni II i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_peci: 6000
+    stupen_zavislosti_prispevku_na_peci: stupen_2
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za pečovatele uvedeného v příspěvku na péči bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    pecovatel_uvedeny_v_prispevku_na_peci: true
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za pečovatele uvedeného v příspěvku na péči i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    pecovatel_uvedeny_v_prispevku_na_peci: true
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za osobu s invaliditou 3. stupně bez důchodu bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    stupen_invalidity: stupen_3
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za osobu s invaliditou 3. stupně bez důchodu i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    stupen_invalidity: stupen_3
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za osobu s dítětem ve svěřenectví bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_uhradu_potreb_na_dite: 7000
+    ma_sverene_dite_do_pece_max_2_roky: true
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za osobu s dítětem ve svěřenectví i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_uhradu_potreb_na_dite: 7000
+    ma_sverene_dite_do_pece_max_2_roky: true
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát neplatí za příjemce příspěvku na péči ve stupni I (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_peci: 1200
+    stupen_zavislosti_prispevku_na_peci: stupen_1
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát neplatí za osobu s invaliditou 2. stupně bez důchodu (leden 2027)
+  period: 2027-01
+  input:
+    stupen_invalidity: stupen_2
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát neplatí za osobu s příspěvkem na úhradu potřeb dítěte svěřeného déle než 2 roky (leden 2027)
+  period: 2027-01
+  input:
+    prispevek_na_uhradu_potreb_na_dite: 7000
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát neplatí za osobu s průkazem ZTP bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    ma_prukaz_ozp: ztp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát neplatí za osobu s průkazem ZTP/P bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    ma_prukaz_ozp: ztpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát platí za příjemce nemocenské bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    nemocenska: 12000
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát neplatí za příjemce nemocenské se zaměstnáním (leden 2027)
+  period: 2027-01
+  input:
+    nemocenska: 12000
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát platí za prezenčního doktoranda bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    studuje_prezencni_doktorsky_program: true
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát neplatí za prezenčního doktoranda se zaměstnáním (leden 2027)
+  period: 2027-01
+  input:
+    studuje_prezencni_doktorsky_program: true
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát platí za osobu v důchodovém věku bez důchodu bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Stát neplatí za osobu v důchodovém věku bez důchodu se zaměstnáním (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Osoba s příjmem z DPP pod hranicí odvodů není zaměstnanec (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+    hruby_prijem_ze_zamestnani_1: 12499
+    typ_pracovni_smlouvy_zamestnani_1: dpp
+  output:
+    plati_stat_zdravotni_pojisteni: true
+
+- name: Osoba s příjmem z DPP na hranici odvodů je zaměstnanec (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+    hruby_prijem_ze_zamestnani_1: 12500
+    typ_pracovni_smlouvy_zamestnani_1: dpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Zaměstnancem je i osoba, která odvádí pojištění jen ze třetího zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    vek: 65
+    hruby_prijem_ze_zamestnani_3: 10000
+    typ_pracovni_smlouvy_zamestnani_3: hpp
+  output:
+    plati_stat_zdravotni_pojisteni: false
+
+- name: Stát platí za rodiče pečujícího o dítě do 7 let bez zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        je_rodic_pecujici_o_dite: true
+      dite1:
+        vek: 6
+        je_nezaopatrene_dite: true
+      dite2:
+        vek: 12
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1, dite2]
+  output:
+    osoby:
+      dospely1:
+        plati_stat_zdravotni_pojisteni: true
+
+- name: Stát platí za rodiče pečujícího o dítě do 7 let i při zaměstnání (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        je_rodic_pecujici_o_dite: true
+        hruby_prijem_ze_zamestnani_1: 10000
+        typ_pracovni_smlouvy_zamestnani_1: hpp
+      dite1:
+        vek: 6
+        je_nezaopatrene_dite: true
+      dite2:
+        vek: 12
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1, dite2]
+  output:
+    osoby:
+      dospely1:
+        plati_stat_zdravotni_pojisteni: true
+
+- name: Stát neplatí za rodiče, jehož nejmladšímu dítěti je 7 let (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        je_rodic_pecujici_o_dite: true
+        hruby_prijem_ze_zamestnani_1: 10000
+        typ_pracovni_smlouvy_zamestnani_1: hpp
+      dite1:
+        vek: 7
+        je_nezaopatrene_dite: true
+      dite2:
+        vek: 12
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1, dite2]
+  output:
+    osoby:
+      dospely1:
+        plati_stat_zdravotni_pojisteni: false
+
+- name: Stát neplatí za rodiče dítěte do 7 let, který není označený jako pečující (leden 2027)
+  period: 2027-01
+  input:
+    osoby:
+      dospely1:
+        vek: 40
+        hruby_prijem_ze_zamestnani_1: 10000
+        typ_pracovni_smlouvy_zamestnani_1: hpp
+      dite1:
+        vek: 6
+        je_nezaopatrene_dite: true
+      dite2:
+        vek: 12
+        je_nezaopatrene_dite: true
+    domacnosti:
+      domacnost:
+        clenove: [dospely1, dite1, dite2]
+  output:
+    osoby:
+      dospely1:
+        plati_stat_zdravotni_pojisteni: false

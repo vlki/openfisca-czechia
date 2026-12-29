@@ -74,7 +74,7 @@
   input:
     hruby_prijem_ze_zamestnani_1: 50000
     stupen_invalidity: stupen_3
-    ma_prukaz_ztpp: true
+    ma_prukaz_ozp: ztpp
   output:
     zaloha_na_dan_z_prijmu_osoby: 3165
   absolute_error_margin: 0.01

@@ -36,7 +36,7 @@
 - name: Držitel průkazu ZTP/P má výjimku i bez státního pojištění (leden 2026)
   period: 2026-01
   input:
-    ma_prukaz_ztpp: true
+    ma_prukaz_ozp: ztpp
   output:
     vyjimka_z_minimalniho_zdravotniho_pojisteni: true
 
@@ -45,5 +45,59 @@
   input:
     je_nezaopatrene_dite: true
     vyjimka_z_minimalniho_zdravotniho_pojisteni: false
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: false
+
+- name: Osoba bez průkazu OZP nemá výjimku (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    ma_prukaz_ozp: bez_prukazu
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: false
+
+- name: Držitel průkazu TP nemá výjimku (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    ma_prukaz_ozp: tp
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: false
+
+- name: Držitel průkazu ZTP má výjimku (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    ma_prukaz_ozp: ztp
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: true
+
+- name: Zaměstnanec v důchodovém věku bez důchodu má výjimku (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    vek: 65
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: true
+
+- name: Zaměstnanec těsně pod důchodovým věkem výjimku nemá (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    vek: 64
+  output:
+    vyjimka_z_minimalniho_zdravotniho_pojisteni: false
+
+- name: Zaměstnanec pobírající nemocenskou výjimku nemá (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    nemocenska: 5000
   output:
     vyjimka_z_minimalniho_zdravotniho_pojisteni: false

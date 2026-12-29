@@ -1,0 +1,10 @@
+description: Věk, od kterého model považuje osobu za osobu v důchodovém věku. Zákon ho stanoví podle ročníku narození, v letech 2026 až 2030 má důchodový věk každý, komu je 65 let.
+values:
+  2026-01-01:
+    value: 65
+metadata:
+  unit: year
+  reference:
+    2026-01-01:
+      title: § 32 a příloha č. 1 zákona č. 155/1995 Sb., o důchodovém pojištění
+      href: https://e-sbirka.gov.cz/sb/1995/155/2026-01-01#par_32

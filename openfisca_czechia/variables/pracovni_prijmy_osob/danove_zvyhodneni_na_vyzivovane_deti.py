@@ -5,6 +5,7 @@ from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
 from openfisca_czechia.entities import Osoba
+from openfisca_czechia.variables.ma_prukaz_ozp import PrukazOzp
 
 
 class danove_zvyhodneni_na_vyzivovane_deti(Variable):
@@ -36,7 +37,7 @@ class danove_zvyhodneni_na_vyzivovane_deti(Variable):
         polovina_minimalni_mzdy = np.floor(np.round(minimalni_mzda / 2, decimals=2))
 
         je_nezaopatrene_dite = osoba("je_nezaopatrene_dite", period)
-        ma_prukaz_ztpp = osoba("ma_prukaz_ztpp", period)
+        ma_prukaz_ztpp = osoba("ma_prukaz_ozp", period) == PrukazOzp.ztpp
         vek_osoby = osoba("vek", period)
 
         # § 35c odst. 6: zletilé dítě se počítá jen do dovršení věku 26 let

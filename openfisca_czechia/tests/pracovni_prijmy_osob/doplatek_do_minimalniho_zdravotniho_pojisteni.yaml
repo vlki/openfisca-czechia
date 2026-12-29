@@ -73,9 +73,40 @@
 - name: Držitel průkazu ZTP/P doplatek neplatí (leden 2026)
   period: 2026-01
   input:
-    ma_prukaz_ztpp: true
+    ma_prukaz_ozp: ztpp
     hruby_prijem_ze_zamestnani_1: 8000
     typ_pracovni_smlouvy_zamestnani_1: hpp
   output:
     doplatek_do_minimalniho_zdravotniho_pojisteni: 0
+  absolute_error_margin: 0.01
+
+- name: Pečovatel uvedený v příspěvku na péči doplatek neplatí (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    pecovatel_uvedeny_v_prispevku_na_peci: true
+  output:
+    doplatek_do_minimalniho_zdravotniho_pojisteni: 0
+  absolute_error_margin: 0.01
+
+- name: Držitel průkazu ZTP doplatek neplatí (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    ma_prukaz_ozp: ztp
+  output:
+    doplatek_do_minimalniho_zdravotniho_pojisteni: 0
+  absolute_error_margin: 0.01
+
+- name: Držitel průkazu TP doplatek platí (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 10000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    ma_prukaz_ozp: tp
+  output:
+    # (24900 - 10000) * 0.135, zaokrouhleno nahoru
+    doplatek_do_minimalniho_zdravotniho_pojisteni: 2012
   absolute_error_margin: 0.01
