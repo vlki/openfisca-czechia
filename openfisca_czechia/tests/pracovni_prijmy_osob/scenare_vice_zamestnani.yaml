@@ -193,3 +193,20 @@
     # 23000 - 450 - 3000 - 1420 - 1224
     cisty_pracovni_prijem_osoby: 16906
   absolute_error_margin: 0.01
+
+- name: Starobní důchodce má slevu na pojistném ve všech zaměstnáních (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 30000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    hruby_prijem_ze_zamestnani_2: 12500
+    typ_pracovni_smlouvy_zamestnani_2: dpp
+    hruby_prijem_ze_zamestnani_3: 5000
+    typ_pracovni_smlouvy_zamestnani_3: dpc
+    starobni_duchod: 18000
+  output:
+    odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_1: 180
+    odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_2: 75
+    odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_3: 30
+    odvod_socialniho_pojisteni_osoby: 285
+  absolute_error_margin: 0.01

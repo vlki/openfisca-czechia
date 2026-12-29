@@ -24,3 +24,24 @@
   output:
     odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_1: 923
   absolute_error_margin: 0.01
+
+- name: Zaměstnanec se starobním důchodem má slevu na pojistném (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 30001
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    starobni_duchod: 18000
+  output:
+    # Pojistné 2 131 Kč minus sleva 1 951 Kč, každé zaokrouhlené zvlášť nahoru
+    odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_1: 180
+  absolute_error_margin: 0.01
+
+- name: Zaměstnanec s invalidním důchodem slevu na pojistném nemá (leden 2027)
+  period: 2027-01
+  input:
+    hruby_prijem_ze_zamestnani_1: 30000
+    typ_pracovni_smlouvy_zamestnani_1: hpp
+    invalidni_vdovecky_sirotci_duchody: 18000
+  output:
+    odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_1: 2130
+  absolute_error_margin: 0.01

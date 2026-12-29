@@ -1,3 +1,7 @@
+## Nevydáno
+
+* zaměstnanci se starobním důchodem mají slevu 6,5 % na sociálním pojištění (§ 7d a § 7e zákona č. 589/1992 Sb.), model předpokládá, že ji využívají všichni
+
 ## 2.1.0
 
 Opravy DSSP:

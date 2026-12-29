@@ -8,6 +8,17 @@ sazba_zamestnance:
     2024-01-01:
       value: 0.071
 
+sleva_pro_starobni_duchodce:
+  description: Sleva na pojistném zaměstnance, který je poživatelem starobního důchodu
+  metadata:
+    unit: /1
+    reference:
+      - title: § 7d a § 7e zákona č. 589/1992 Sb. o pojistném na sociální zabezpečení
+        href: https://e-sbirka.gov.cz/sb/1992/589
+  values:
+    2025-01-01:
+      value: 0.065
+
 sazba_zamestnavatele:
   description: Sazba sociálního pojištění pro zaměstnavatele
   metadata:

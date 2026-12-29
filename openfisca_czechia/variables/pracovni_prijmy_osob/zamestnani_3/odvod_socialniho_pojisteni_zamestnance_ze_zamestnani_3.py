@@ -18,15 +18,23 @@ class odvod_socialniho_pojisteni_zamestnance_ze_zamestnani_3(Variable):
             "povinnost_odvodu_socialniho_pojisteni_ze_zamestnani_3", period
         )
         hruby_prijem = osoba("hruby_prijem_ze_zamestnani_3", period)
+        pobira_starobni_duchod = osoba("starobni_duchod", period) > 0
 
-        sazba_zamestnance = parameters(
-            period
-        ).socialni_pojisteni.sazby.sazba_zamestnance
+        sazby = parameters(period).socialni_pojisteni.sazby
 
-        return where(
-            povinnost_odvodu,
-            # Zaokrouhluje se na koruny nahoru. Nejdřív děláme round na 2 desetinná
-            # místa, aby se odstranily artefakty po násobení Python float čísel
-            np.ceil(np.round(hruby_prijem * sazba_zamestnance, decimals=2)),
-            0.0,
+        # Pojistné i sleva se zaokrouhlují na koruny nahoru, každé zvlášť (§ 7 odst. 3
+        # a § 7e odst. 1 zákona č. 589/1992 Sb.). Nejdřív děláme round na 2 desetinná
+        # místa, aby se odstranily artefakty po násobení Python float čísel
+        pojistne = np.ceil(np.round(hruby_prijem * sazby.sazba_zamestnance, decimals=2))
+        sleva = np.ceil(
+            np.round(hruby_prijem * sazby.sleva_pro_starobni_duchodce, decimals=2)
         )
+
+        # Zjednodušení modelu: slevu dostává každý zaměstnanec, který pobírá starobní
+        # důchod. Podle § 7d odst. 1 zákona č. 589/1992 Sb. musí navíc dosáhnout
+        # důchodového věku a mít nárok na výplatu důchodu v plné výši po celý měsíc
+        # a podle § 7e odst. 2 a 3 musí o slevu požádat zaměstnavatele a splnění
+        # podmínek mu prokázat. Tyto skutečnosti model nezná.
+        pojistne_po_sleve = where(pobira_starobni_duchod, pojistne - sleva, pojistne)
+
+        return where(povinnost_odvodu, pojistne_po_sleve, 0.0)
